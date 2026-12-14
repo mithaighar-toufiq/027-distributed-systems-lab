@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#27 Distributed Systems Lab — Advanced | TOUSI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Distributed Systems Lab logo"><g stroke="#0e7c7b" stroke-width="2.5"><path d="M32 10 52 26 44 50 20 50 12 26Z" fill="none"/></g><circle cx="32" cy="10" r="7" fill="#e4572e"/><circle cx="52" cy="26" r="6" fill="#0e7c7b"/><circle cx="44" cy="50" r="6" fill="#0e7c7b"/><circle cx="20" cy="50" r="6" fill="#0e7c7b"/><circle cx="12" cy="26" r="6" fill="#c99a1b"/></svg>
+<div><h1>#27 <span>Distributed Systems Lab</span></h1><p class="sub">Raft-style leader election and log replication across 5 simulated nodes. Kill nodes, split the network, watch it heal.</p></div>
+<div class="badge">ADVANCED</div>
+</header>
+<main>
+<section class="card">
+<h2>Cluster</h2>
+<svg id="clusterSvg" viewBox="0 0 520 340" role="img" aria-label="Five node cluster diagram"></svg>
+<div class="stats">
+<div class="stat"><b id="stLeader">—</b><span>Leader</span></div>
+<div class="stat"><b id="stTerm">0</b><span>Term</span></div>
+<div class="stat"><b id="stCommit">0</b><span>Commit index</span></div>
+<div class="stat"><b id="stMsgs">0</b><span>Messages</span></div>
+</div>
+<p class="note" id="netNote" style="margin-top:10px">Network: fully connected.</p>
+</section>
+
+<section class="card">
+<h2>Controls</h2>
+<div class="row">
+<button id="pauseBtn" type="button">Pause</button>
+<button id="electBtn" class="ghost" type="button">Force election</button>
+<button id="resetBtn" class="ghost" type="button">Reset cluster</button>
+</div>
+<label for="speedSel">Simulation speed</label>
+<select id="speedSel"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+<label for="electRange">Election timeout base: <span id="electVal">1200</span> ms (randomised per node)</label>
+<input type="range" id="electRange" min="600" max="3000" step="100" value="1200">
+<label for="hbRange">Heartbeat interval: <span id="hbVal">300</span> ms</label>
+<input type="range" id="hbRange" min="100" max="1000" step="50" value="300">
+<h2 style="margin-top:20px">Client write</h2>
+<div class="row">
+<input id="wKey" value="color" aria-label="Key" style="flex:1;min-width:110px">
+<input id="wVal" value="teal" aria-label="Value" style="flex:1;min-width:110px">
+<button id="writeBtn" type="button">Write to leader</button>
+</div>
+<div class="err" id="errBox" role="alert"></div><div class="okmsg" id="okBox"></div>
+<h2 style="margin-top:20px">Network partition</h2>
+<div class="row">
+<button id="partBtn" class="warn" type="button">Partition [N1,N2] | [N3,N4,N5]</button>
+<button id="healBtn" class="ghost" type="button">Heal network</button>
+</div>
+<p class="note" style="margin-top:8px">A minority side cannot commit writes (needs 3 of 5). The majority side elects a new leader in a higher term. Heal and watch the old leader step down and converge.</p>
+</section>
+
+<section class="card wide">
+<h2>Nodes — state, log and consistency</h2>
+<div class="nodes" id="nodeCards"></div>
+</section>
+
+<section class="card wide">
+<h2>Message / event log</h2>
+<div id="events" aria-live="polite"></div>
+</section>
+</main>
+<footer><span>TOUSI Advanced · Project #27</span><span>Built by MITHAIGHAR TOUFIQ</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
